@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<title>משחק החללית של אלמוג 🚀</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial;
+}
+
+/* רקע חלל */
+#game {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-image: url("https://www.amazon.com/-/he/Renaiss-0-9x1-5-%D7%9B%D7%95%D7%9B%D7%91%D7%99%D7%9D-%D7%94%D7%A7%D7%93%D7%95%D7%A9%D7%99%D7%9D-%D7%9E%D7%91%D7%95%D7%92%D7%A8%D7%99%D7%9D/dp/B0CH35BW6D");
+    background-size: cover;
+    background-position: center;
+}
+
+/* חללית */
+#חללית {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    transform: translateX(-50%);
+    background-image: url("???");
+    background-size: cover;
+}
+
+/* חייזרים */
+.חייזרים {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-image: url("???");
+    background-size: cover;
+}
+
+/* כדור */
+.כדור {
+    position: absolute;
+    width: 5px;
+    height: 15px;
+    background: yellow;
+    box-shadow: 0 0 10px red;
+}
+
+/* ניקוד */
+#score {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: white;
+    font-size: 20px;
+    text-shadow: 0 0 5px black;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+    <div id="https://www.amazon.com/-/he/Renaiss-0-9x1-5-%D7%9B%D7%95%D7%9B%D7%91%D7%99%D7%9D-%D7%94%D7%A7%D7%93%D7%95%D7%A9%D7%99%D7%9D-%D7%9E%D7%91%D7%95%D7%92%D7%A8%D7%99%D7%9D/dp/B0CH35BW6D"></div>
+    <div id="score">ניקוד: 0</div>
+</div>
+
+<script>
+const חללית = document.getElementById("חללית");
+const game = document.getElementById("game");
+const scoreText = document.getElementById("score");
+
+let score = 0;
+let playerX = window.innerWidth / 2;
+
+/* תזוזה */
+document.addEventListener("mousemove", (e) => {
+    playerX = e.clientX;
+    חללית.style.left = playerX + "px";
+});
+
+/* ירייה */
+document.addEventListener("click", () => {
+    const כדור = document.createElement("div");
+    כדור.classList.add("כדור");
+
+    כדור.style.left = חללית.offsetLeft + 27 + "px";
+    כדור.style.bottom = "80px";
+
+    game.appendChild(כדור);
+
+    let bulletInterval = setInterval(() => {
+        כדור.style.bottom = (parseInt(כדור.style.bottom) + 10) + "px";
+
+        if (parseInt(כדור.style.bottom) > window.innerHeight) {
+            כדור.remove();
+            clearInterval(bulletInterval);
+        }
+
+        document.querySelectorAll(".חייזרים").forEach(חייזר => {
+            if (isColliding(כדור, חייזר)) {
+                כדור.remove();
+                חייזר.remove();
+                clearInterval(bulletInterval);
+
+                score++;
+                scoreText.innerText = "ניקוד: " + score;
+            }
+        });
+
+    }, 20);
+});
+
+/* יצירת חייזרים */
+setInterval(() => {
+    const חייזר = document.createElement("div");
+    חייזר.classList.add("חייזרים");
+
+    חייזר.style.left = Math.random() * window.innerWidth + "px";
+    חייזר.style.top = "0px";
+
+    game.appendChild(חייזר);
+
+    let fall = setInterval(() => {
+        חייזר.style.top = (חייזר.offsetTop + 4) + "px";
+
+        if (חייזר.offsetTop > window.innerHeight) {
+            חייזר.remove();
+            clearInterval(fall);
+        }
+
+    }, 20);
+
+}, 1000);
+
+/* בדיקת פגיעה */
+function isColliding(a, b) {
+    const aRect = a.getBoundingClientRect();
+    const bRect = b.getBoundingClientRect();
+
+    return !(
+        aRect.top > bRect.bottom ||
+        aRect.bottom < bRect.top ||
+        aRect.right < bRect.left ||
+        aRect.left > bRect.right
+    );
+}
+</script>
+
+</body>
+</html>
